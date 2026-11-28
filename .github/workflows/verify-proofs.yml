@@ -1,25 +1,33 @@
-name: Formal Verification & Orchestrator CI
+name: Cloud Math & Lean 4 Formal Verification
 
 on:
   push:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  workflow_dispatch:
 
 jobs:
-  python-test:
+  cloud-formal-verification:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Lean 4 & Elan
+        uses: leanprover/elan-action@v1
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install dependencies
+
+      - name: Install Dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-      - name: Run Orchestrator Proof Loop
+
+      - name: Execute Cloud Prover Orchestration
         run: |
           python cli.py status
-          python cli.py run --workers 2 --duration 4
+          python cli.py run --workers 4 --duration 12
